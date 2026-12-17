@@ -12,9 +12,11 @@
   const norm = (s) => (s || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ");
   const esc = (s) => (s || "").toString().replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const state = { cat: "todos", q: "", bag: new Map() };
+  const state = { dep: "todos", cat: "todos", q: "", bag: new Map() };
   let data = { categorias: [], produtos: [] };
   let catNome = {};
+  let depDe = {};
+  const tabs = $("[data-tabs]");
 
   const grid = $("[data-grid]");
   const chips = $("[data-chips]");
@@ -39,9 +41,15 @@
       });
       $$("[data-stat-produtos]").forEach((el) => (el.textContent = data.produtos.length));
       $$("[data-stat-categorias]").forEach((el) => (el.textContent = data.categorias.length));
+      $$("[data-stat-departamentos]").forEach((el) => (el.textContent = data.departamentos.length));
+      data.departamentos.forEach((d) => d.categorias.forEach((c) => (depDe[c] = d.id)));
+      data.produtos.forEach((p) => (p._busca += " " + norm(depNome(depDe[p.categoria]))));
       loadBag();
       for (const id of [...state.bag.keys()]) if (!data.produtos.some((p) => p.id === id)) state.bag.delete(id);
       readHash();
+      renderDepartamentos();
+      renderMega();
+      renderTabs();
       renderChips();
       render();
       renderBag();
@@ -50,22 +58,92 @@
       result.textContent = "Não foi possível carregar o catálogo agora. Atualize a página para tentar de novo.";
     });
 
-  // ---------- Filtros ----------
-  function renderChips() {
-    const count = (id) => data.produtos.filter((p) => id === "todos" || p.categoria === id).length;
-    const items = [{ id: "todos", nome: "Todos" }, ...data.categorias];
-    chips.innerHTML = items.map((c) => `
-      <button class="chip" type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}" style="--c:${CORES[c.id] || "#061827"}">
-        ${c.id === "todos" ? "" : "<i aria-hidden=\"true\"></i>"}${esc(c.nome)} <small>${count(c.id)}</small>
+  // ---------- Departamentos e filtros ----------
+  const depNome = (id) => data.departamentos.find((d) => d.id === id)?.nome || "";
+  const conta = (fn) => data.produtos.filter(fn).length;
+  const doDep = (dep) => (p) => dep === "todos" || depDe[p.categoria] === dep;
+
+  function renderDepartamentos() {
+    const el = $("[data-dep-grid]");
+    if (!el) return;
+    el.innerHTML = data.departamentos.map((d, i) => `
+      <li class="dep-card dep-${i}" style="--c:${CORES[d.categorias[0]]}">
+        <a href="#catalogo" data-dep="${d.id}">
+          <span class="dep-num">${String(i + 1).padStart(2, "0")}</span>
+          <h3>${esc(d.nome)}</h3>
+          <p>${esc(d.chamada)}</p>
+          <span class="dep-link">Explorar seleção <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg></span>
+          <span class="dep-count">${conta(doDep(d.id))} produtos</span>
+          <span class="dep-imgs" aria-hidden="true">${d.imagens.map((im) => `<img src="assets/img/produtos/${im}.webp" alt="" width="600" height="800" loading="lazy">`).join("")}</span>
+        </a>
+      </li>`).join("");
+  }
+
+  function renderMega() {
+    const d = data.departamentos.find((x) => x.id === "bebidas");
+    const ul = $("[data-mega-list]");
+    if (!d || !ul) return;
+    ul.innerHTML = d.categorias.map((c) => `<li><a href="#catalogo" data-dep="bebidas" data-cat="${c}">${esc(catNome[c])} <small>${conta((p) => p.categoria === c)}</small></a></li>`).join("")
+      + `<li class="mega-all"><a href="#catalogo" data-dep="bebidas">Ver todas as bebidas →</a></li>`;
+  }
+
+  function renderTabs() {
+    const items = [{ id: "todos", nome: "Tudo" }, ...data.departamentos];
+    tabs.innerHTML = items.map((d) => `
+      <button class="tab" type="button" role="tab" data-dep="${d.id}" aria-selected="${state.dep === d.id}">
+        ${esc(d.nome)} <small>${conta(doDep(d.id))}</small>
       </button>`).join("");
   }
+
+  function renderChips() {
+    const d = data.departamentos.find((x) => x.id === state.dep);
+    if (!d || d.categorias.length < 2) { chips.hidden = true; chips.innerHTML = ""; return; }
+    chips.hidden = false;
+    const items = [{ id: "todos", nome: "Todas" }, ...d.categorias.map((c) => ({ id: c, nome: catNome[c] }))];
+    chips.innerHTML = items.map((c) => `
+      <button class="chip" type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}" style="--c:${CORES[c.id] || "#061827"}">
+        ${c.id === "todos" ? "" : "<i aria-hidden=\"true\"></i>"}${esc(c.nome)} <small>${c.id === "todos" ? conta(doDep(d.id)) : conta((p) => p.categoria === c.id)}</small>
+      </button>`).join("");
+  }
+
+  function escolher(dep, cat = "todos", rolar = false) {
+    state.dep = dep; state.cat = cat;
+    renderTabs(); renderChips(); writeHash(); render();
+    $$(".topnav [data-dep]").forEach((a) => a.classList.toggle("ativo", a.dataset.dep === dep && !a.dataset.cat));
+    if (rolar) $("#catalogo").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  tabs.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-dep]");
+    if (b) escolher(b.dataset.dep);
+  });
+  tabs.addEventListener("keydown", (e) => {
+    if (!/Arrow(Left|Right)/.test(e.key)) return;
+    const bs = $$(".tab", tabs); const i = bs.findIndex((b) => b.dataset.dep === state.dep);
+    const n = bs[(i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length];
+    escolher(n.dataset.dep); $(`.tab[data-dep="${n.dataset.dep}"]`, tabs).focus();
+  });
   chips.addEventListener("click", (e) => {
     const b = e.target.closest("[data-cat]");
     if (!b) return;
-    state.cat = state.cat === b.dataset.cat && b.dataset.cat !== "todos" ? "todos" : b.dataset.cat;
-    $$(".chip", chips).forEach((c) => c.setAttribute("aria-pressed", c.dataset.cat === state.cat));
-    writeHash(); render();
+    escolher(state.dep, state.cat === b.dataset.cat ? "todos" : b.dataset.cat);
   });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(".topnav [data-dep], .dep-card [data-dep]");
+    if (!a) return;
+    e.preventDefault();
+    escolher(a.dataset.dep, a.dataset.cat || "todos", true);
+    a.blur(); $(".has-menu")?.classList.remove("aberto");
+  });
+  const menu = $(".has-menu");
+  if (menu) {
+    const gatilho = $("a", menu);
+    menu.addEventListener("mouseenter", () => { menu.classList.add("aberto"); gatilho.setAttribute("aria-expanded", "true"); });
+    menu.addEventListener("mouseleave", () => { menu.classList.remove("aberto"); gatilho.setAttribute("aria-expanded", "false"); });
+    menu.addEventListener("focusin", () => { menu.classList.add("aberto"); gatilho.setAttribute("aria-expanded", "true"); });
+    menu.addEventListener("focusout", (e) => { if (!menu.contains(e.relatedTarget)) { menu.classList.remove("aberto"); gatilho.setAttribute("aria-expanded", "false"); } });
+    menu.addEventListener("keydown", (e) => { if (e.key === "Escape") { menu.classList.remove("aberto"); gatilho.focus(); } });
+  }
 
   let t;
   busca.addEventListener("input", () => {
@@ -73,9 +151,8 @@
     t = setTimeout(() => { state.q = busca.value; render(); }, 60);
   });
   $("[data-clear]").addEventListener("click", () => {
-    busca.value = ""; state.q = ""; state.cat = "todos";
-    $$(".chip", chips).forEach((c) => c.setAttribute("aria-pressed", c.dataset.cat === "todos"));
-    writeHash(); render(); busca.focus();
+    busca.value = ""; state.q = "";
+    escolher("todos"); busca.focus();
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== busca && !dialog.open && !/input|textarea/i.test(document.activeElement.tagName)) {
@@ -84,18 +161,21 @@
   });
 
   function readHash() {
-    const m = location.hash.match(/^#categoria=([a-z]+)/);
-    if (m && (m[1] === "todos" || data.categorias.some((c) => c.id === m[1]))) state.cat = m[1];
+    const dm = location.hash.match(/departamento=([a-z]+)/);
+    const cm = location.hash.match(/categoria=([a-z]+)/);
+    if (dm && data.departamentos.some((d) => d.id === dm[1])) state.dep = dm[1];
+    if (cm && data.categorias.some((c) => c.id === cm[1])) { state.cat = cm[1]; state.dep = depDe[cm[1]]; }
   }
   function writeHash() {
-    const h = state.cat === "todos" ? "#catalogo" : `#categoria=${state.cat}`;
-    history.replaceState(null, "", h);
+    if (state.dep === "todos") { history.replaceState(null, "", "#catalogo"); return; }
+    history.replaceState(null, "", `#departamento=${state.dep}` + (state.cat !== "todos" ? `&categoria=${state.cat}` : ""));
   }
 
   // ---------- Cards ----------
   function filtrados() {
     const termos = norm(state.q).split(/\s+/).filter(Boolean);
     return data.produtos.filter((p) =>
+      doDep(state.dep)(p) &&
       (state.cat === "todos" || p.categoria === state.cat) &&
       termos.every((t) => p._busca.includes(t))
     );
@@ -132,7 +212,7 @@
     const lista = filtrados();
     grid.innerHTML = lista.map(card).join("");
     empty.hidden = lista.length > 0;
-    const cat = state.cat === "todos" ? "" : ` em ${catNome[state.cat]}`;
+    const cat = state.cat !== "todos" ? ` em ${catNome[state.cat]}` : state.dep !== "todos" ? ` em ${depNome(state.dep)}` : "";
     const q = state.q.trim() ? ` para “${state.q.trim()}”` : "";
     result.textContent = `${lista.length} ${lista.length === 1 ? "produto" : "produtos"}${cat}${q}`;
   }
