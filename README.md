@@ -23,6 +23,12 @@ data/produtos.json         produtos e categorias
 - **Fotos reais:** salvar em `assets/img/produtos/` (ex.: `jameson-triple.webp`, fundo neutro, 800×1000) e preencher `"imagem": "assets/img/produtos/jameson-triple.webp"`. O selo "Imagem provisória" some sozinho.
 - **WhatsApp:** preencher `whatsapp` em `assets/js/config.js` com código do país + DDD + número (só dígitos). Enquanto estiver vazio, o botão fica desativado e o visitante pode copiar a mensagem.
 
+## Fotos dos produtos
+
+As fotos são imagens de referência dos produtos (fabricantes), coletadas em anúncios do Mercado Livre e, no caso do Fernet Stock, no site oficial fernetstock.cz. O tratamento foi só recorte das margens, padronização do enquadramento em 600×800, leve nitidez e contraste. Rótulo, cor e embalagem não foram alterados. Os direitos sobre marcas e imagens pertencem aos respectivos fabricantes.
+
+Pendente: foto do Fernet Stock Citrus (ilustração provisória).
+
 ## Regras de publicação
 
 - Sem preços públicos: disponibilidade e valores são confirmados no atendimento.
