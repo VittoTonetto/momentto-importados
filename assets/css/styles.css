@@ -55,7 +55,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.03em; line-height: 1
 }
 .topbar.scrolled { border-bottom-color: var(--line); }
 .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
-.brand img { border-radius: 11px; box-shadow: 0 4px 14px -6px #06182766; }
+.brand-logo { width: auto; height: 46px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
 .brand-text strong { font-weight: 650; font-size: 1.05rem; letter-spacing: .12em; text-transform: uppercase; }
 .brand-text span { font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: var(--ink-2); }
@@ -275,8 +275,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.03em; line-height: 1
   .hero { padding-top: 1.2rem; }
   .hero-art { max-width: 330px; }
   .hero-note { bottom: -2%; }
-  .brand img { width: 36px; height: 36px; }
-  .brand-text strong { font-size: .95rem; }
+  .brand-logo { height: 34px; }
   .section-head { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
