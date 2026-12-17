@@ -120,7 +120,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.03em; line-height: 1
   padding: 1.1rem .9rem .8rem; box-shadow: 0 30px 50px -30px #0618274d, 0 2px 0 #fff inset;
   animation: rise .9s var(--ease) both, float 7s ease-in-out infinite;
 }
-.vitrine img { width: 100%; }
+.vitrine img { width: 100%; mix-blend-mode: multiply; }
 .vitrine figcaption { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); text-align: center; margin-top: .4rem; }
 .v1 { left: 6%; top: 26%; animation-delay: .35s, 1.2s; }
 .v2 { left: 37%; top: 6%; width: 29%; animation-delay: .5s, 0s; z-index: 2; }
@@ -188,7 +188,10 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.03em; line-height: 1
 .card-media::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--c); opacity: .85; transform: scaleX(.18); transform-origin: left; transition: transform .6s var(--ease); }
 .card:hover .card-media::after { transform: scaleX(1); }
 .card-media img { width: 58%; height: auto; transition: transform .6s var(--ease); }
+.card-media img.foto { width: auto; height: 92%; max-width: 92%; object-fit: contain; mix-blend-mode: multiply; }
+.bag-item img.foto { mix-blend-mode: multiply; }
 .card:hover .card-media img { transform: translateY(-6px) rotate(-2deg) scale(1.03); }
+.card:hover .card-media img.foto { transform: translateY(-6px) scale(1.04); }
 .tag-provisoria {
   position: absolute; left: .8rem; bottom: .8rem; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase;
   color: var(--ink-2); background: #FFFFFFD9; border: 1px solid var(--line); border-radius: 999px; padding: .15rem .55rem;
