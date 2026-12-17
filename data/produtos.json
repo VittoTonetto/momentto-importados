@@ -163,7 +163,8 @@
       "marca": "Stock",
       "categoria": "fernet",
       "detalhe": "Fernet tcheco com notas cítricas",
-      "nomeHistorico": "Fernet Stock Citrus"
+      "nomeHistorico": "Fernet Stock Citrus",
+      "imagem": "assets/img/produtos/fernet-stock-citrus.webp"
     },
     {
       "id": "bombay-raspberry",
