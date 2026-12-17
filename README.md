@@ -25,7 +25,11 @@ data/produtos.json         produtos e categorias
 
 ## Fotos dos produtos
 
-As fotos são imagens de referência dos produtos (fabricantes), coletadas em anúncios do Mercado Livre, no site oficial fernetstock.cz (Fernet Stock) e na Bebida Online (Fernet Stock Citrus). O tratamento foi só recorte das margens, padronização do enquadramento em 600×800, leve nitidez e contraste. Rótulo, cor e embalagem não foram alterados. Os direitos sobre marcas e imagens pertencem aos respectivos fabricantes.
+As fotos são imagens de referência dos produtos (fabricantes), coletadas no site da Barão Free Shop (perfumes, beleza e chocolates), em anúncios do Mercado Livre, no site oficial fernetstock.cz (Fernet Stock) e na Bebida Online (Fernet Stock Citrus). O tratamento foi só recorte das margens, padronização do enquadramento em 600×800, leve nitidez e contraste. Rótulo, cor e embalagem não foram alterados. Os direitos sobre marcas e imagens pertencem aos respectivos fabricantes.
+
+## Seleção de produtos
+
+Além do histórico de bebidas, o catálogo inclui itens leves e compactos entre os mais anunciados pelos free shops de Rivera (Barão Free Shop, Shopping China e Brasil Free Shop): perfumes, beleza, eletrônicos pequenos e chocolates. O campo `referenciaLoja` guarda o nome do item como aparece na loja.
 
 ## Regras de publicação
 
