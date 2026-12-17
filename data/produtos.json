@@ -1,35 +1,226 @@
 {
   "versao": "2026-12-17",
-  "observacao": "Catálogo inicial a partir do histórico da Momentto Importados. Sem preços públicos: disponibilidade e valores sob consulta. Imagens são ilustrações provisórias.",
+  "observacao": "Catálogo inicial a partir do histórico da Momentto Importados. Sem preços públicos: disponibilidade e valores sob consulta. Fotos de referência dos fabricantes; rótulos podem variar.",
   "categorias": [
-    { "id": "whisky", "nome": "Whisky", "descricao": "Irlandeses, americanos e escoceses." },
-    { "id": "licores", "nome": "Licores", "descricao": "Cremosos, aromáticos e de sobremesa." },
-    { "id": "fernet", "nome": "Fernet", "descricao": "Clássicos amargos e versões cítricas." },
-    { "id": "gin", "nome": "Gin", "descricao": "Botânicos e saborizados." },
-    { "id": "vodka", "nome": "Vodka", "descricao": "Pura ou saborizada." },
-    { "id": "vinhos", "nome": "Vinhos", "descricao": "Tintos sul-americanos." },
-    { "id": "mercearia", "nome": "Mercearia", "descricao": "Doces e itens de despensa." }
+    {
+      "id": "whisky",
+      "nome": "Whisky",
+      "descricao": "Irlandeses, americanos e escoceses."
+    },
+    {
+      "id": "licores",
+      "nome": "Licores",
+      "descricao": "Cremosos, aromáticos e de sobremesa."
+    },
+    {
+      "id": "fernet",
+      "nome": "Fernet",
+      "descricao": "Clássicos amargos e versões cítricas."
+    },
+    {
+      "id": "gin",
+      "nome": "Gin",
+      "descricao": "Botânicos e saborizados."
+    },
+    {
+      "id": "vodka",
+      "nome": "Vodka",
+      "descricao": "Pura ou saborizada."
+    },
+    {
+      "id": "vinhos",
+      "nome": "Vinhos",
+      "descricao": "Tintos sul-americanos."
+    },
+    {
+      "id": "mercearia",
+      "nome": "Mercearia",
+      "descricao": "Doces e itens de despensa."
+    }
   ],
   "produtos": [
-    { "id": "jameson-triple", "nome": "Jameson Triple Distilled", "marca": "Jameson", "categoria": "whisky", "detalhe": "Whiskey irlandês", "nomeHistorico": "Whisky - Jameson Triple" },
-    { "id": "jack-daniels-classic", "nome": "Jack Daniel's Old No. 7", "marca": "Jack Daniel's", "categoria": "whisky", "detalhe": "Tennessee whiskey clássico", "nomeHistorico": "Whisky - Jack Daniels Classic" },
-    { "id": "jack-daniels-fire", "nome": "Jack Daniel's Tennessee Fire", "marca": "Jack Daniel's", "categoria": "whisky", "detalhe": "Com licor de canela", "nomeHistorico": "Whisky - Jack Daniels Fire" },
-    { "id": "jack-daniels-honey", "nome": "Jack Daniel's Tennessee Honey", "marca": "Jack Daniel's", "categoria": "whisky", "detalhe": "Com licor de mel", "nomeHistorico": "Whisky - Jack Daniels Honey" },
-    { "id": "jack-daniels-apple", "nome": "Jack Daniel's Tennessee Apple", "marca": "Jack Daniel's", "categoria": "whisky", "detalhe": "Com licor de maçã", "nomeHistorico": "Whisky - Jack Daniels Apple" },
-    { "id": "johnnie-walker-red-1l", "nome": "Johnnie Walker Red Label", "marca": "Johnnie Walker", "categoria": "whisky", "detalhe": "Blended Scotch whisky", "volume": "1 L", "nomeHistorico": "Whisky - Johnnie Walker Red 1lt" },
-    { "id": "licor-43", "nome": "Licor 43 Original", "marca": "Licor 43", "categoria": "licores", "detalhe": "Licor espanhol de baunilha e cítricos", "nomeHistorico": "Licor - 43" },
-    { "id": "licor-43-chocolate", "nome": "Licor 43 Chocolate", "marca": "Licor 43", "categoria": "licores", "detalhe": "Versão com chocolate", "nomeHistorico": "Licor - 43 - Chocolate" },
-    { "id": "licor-43-creme-brulee", "nome": "Licor 43 Crème Brûlée", "marca": "Licor 43", "categoria": "licores", "detalhe": "Versão crème brûlée", "nomeHistorico": "Licor - 43 - Crème Brulée" },
-    { "id": "amarula", "nome": "Amarula Cream", "marca": "Amarula", "categoria": "licores", "detalhe": "Licor cremoso de marula", "nomeHistorico": "Licor - Amarula" },
-    { "id": "sheridans", "nome": "Sheridan's", "marca": "Sheridan's", "categoria": "licores", "detalhe": "Licor de duas camadas, café e creme", "nomeHistorico": "Licor - Sheridan's" },
-    { "id": "fernet-branca", "nome": "Fernet-Branca", "marca": "Fratelli Branca", "categoria": "fernet", "detalhe": "Fernet italiano clássico", "nomeHistorico": "Fernet Blanca" },
-    { "id": "fernet-stock", "nome": "Fernet Stock", "marca": "Stock", "categoria": "fernet", "detalhe": "Fernet tradicional", "nomeHistorico": "Fernet Stock" },
-    { "id": "fernet-stock-citrus", "nome": "Fernet Stock Citrus", "marca": "Stock", "categoria": "fernet", "detalhe": "Fernet com notas cítricas", "nomeHistorico": "Fernet Stock Citrus" },
-    { "id": "bombay-raspberry", "nome": "Bombay Raspberry", "marca": "Bombay Sapphire", "categoria": "gin", "detalhe": "Gin saborizado de framboesa", "nomeHistorico": "Gin Bombay - Rasberry", "verificar": "Confirmar o nome comercial exato da variedade." },
-    { "id": "absolut", "nome": "Absolut Vodka", "marca": "Absolut", "categoria": "vodka", "detalhe": "Vodka sueca original", "nomeHistorico": "Vodka Absolut" },
-    { "id": "absolut-raspberri", "nome": "Absolut Raspberri", "marca": "Absolut", "categoria": "vodka", "detalhe": "Vodka sabor framboesa", "nomeHistorico": "Vodka Absolut Raspberry" },
-    { "id": "santa-carolina", "nome": "Santa Carolina", "marca": "Santa Carolina", "categoria": "vinhos", "detalhe": "Vinho tinto chileno", "nomeHistorico": "Vinho Santa Carolina", "verificar": "Confirmar a linha e a uva." },
-    { "id": "juan-carrau-merlot", "nome": "Juan Carrau Merlot", "marca": "Juan Carrau", "categoria": "vinhos", "detalhe": "Vinho tinto uruguaio", "nomeHistorico": "Vinho Juan Carrau - Merlot" },
-    { "id": "conaprole-doce-de-leite", "nome": "Doce de Leite Conaprole", "marca": "Conaprole", "categoria": "mercearia", "detalhe": "Doce de leite uruguaio", "volume": "970 g", "nomeHistorico": "Conaprole - Doce de Leite 970g" }
+    {
+      "id": "jameson-triple",
+      "nome": "Jameson Triple Distilled",
+      "marca": "Jameson",
+      "categoria": "whisky",
+      "detalhe": "Whiskey irlandês",
+      "nomeHistorico": "Whisky - Jameson Triple",
+      "imagem": "assets/img/produtos/jameson-triple.webp"
+    },
+    {
+      "id": "jack-daniels-classic",
+      "nome": "Jack Daniel's Old No. 7",
+      "marca": "Jack Daniel's",
+      "categoria": "whisky",
+      "detalhe": "Tennessee whiskey clássico",
+      "nomeHistorico": "Whisky - Jack Daniels Classic",
+      "imagem": "assets/img/produtos/jack-daniels-classic.webp"
+    },
+    {
+      "id": "jack-daniels-fire",
+      "nome": "Jack Daniel's Tennessee Fire",
+      "marca": "Jack Daniel's",
+      "categoria": "whisky",
+      "detalhe": "Com licor de canela",
+      "nomeHistorico": "Whisky - Jack Daniels Fire",
+      "imagem": "assets/img/produtos/jack-daniels-fire.webp"
+    },
+    {
+      "id": "jack-daniels-honey",
+      "nome": "Jack Daniel's Tennessee Honey",
+      "marca": "Jack Daniel's",
+      "categoria": "whisky",
+      "detalhe": "Com licor de mel",
+      "nomeHistorico": "Whisky - Jack Daniels Honey",
+      "imagem": "assets/img/produtos/jack-daniels-honey.webp"
+    },
+    {
+      "id": "jack-daniels-apple",
+      "nome": "Jack Daniel's Tennessee Apple",
+      "marca": "Jack Daniel's",
+      "categoria": "whisky",
+      "detalhe": "Com licor de maçã",
+      "nomeHistorico": "Whisky - Jack Daniels Apple",
+      "imagem": "assets/img/produtos/jack-daniels-apple.webp"
+    },
+    {
+      "id": "johnnie-walker-red-1l",
+      "nome": "Johnnie Walker Red Label",
+      "marca": "Johnnie Walker",
+      "categoria": "whisky",
+      "detalhe": "Blended Scotch whisky",
+      "volume": "1 L",
+      "nomeHistorico": "Whisky - Johnnie Walker Red 1lt",
+      "imagem": "assets/img/produtos/johnnie-walker-red-1l.webp"
+    },
+    {
+      "id": "licor-43",
+      "nome": "Licor 43 Original",
+      "marca": "Licor 43",
+      "categoria": "licores",
+      "detalhe": "Licor espanhol de baunilha e cítricos",
+      "nomeHistorico": "Licor - 43",
+      "imagem": "assets/img/produtos/licor-43.webp"
+    },
+    {
+      "id": "licor-43-chocolate",
+      "nome": "Licor 43 Chocolate",
+      "marca": "Licor 43",
+      "categoria": "licores",
+      "detalhe": "Versão com chocolate",
+      "nomeHistorico": "Licor - 43 - Chocolate",
+      "imagem": "assets/img/produtos/licor-43-chocolate.webp"
+    },
+    {
+      "id": "licor-43-creme-brulee",
+      "nome": "Licor 43 Crème Brûlée",
+      "marca": "Licor 43",
+      "categoria": "licores",
+      "detalhe": "Versão crème brûlée",
+      "nomeHistorico": "Licor - 43 - Crème Brulée",
+      "imagem": "assets/img/produtos/licor-43-creme-brulee.webp"
+    },
+    {
+      "id": "amarula",
+      "nome": "Amarula Cream",
+      "marca": "Amarula",
+      "categoria": "licores",
+      "detalhe": "Licor cremoso de marula",
+      "nomeHistorico": "Licor - Amarula",
+      "imagem": "assets/img/produtos/amarula.webp"
+    },
+    {
+      "id": "sheridans",
+      "nome": "Sheridan's",
+      "marca": "Sheridan's",
+      "categoria": "licores",
+      "detalhe": "Licor de duas camadas, café e creme",
+      "nomeHistorico": "Licor - Sheridan's",
+      "imagem": "assets/img/produtos/sheridans.webp"
+    },
+    {
+      "id": "fernet-branca",
+      "nome": "Fernet-Branca",
+      "marca": "Fratelli Branca",
+      "categoria": "fernet",
+      "detalhe": "Fernet italiano clássico",
+      "nomeHistorico": "Fernet Blanca",
+      "imagem": "assets/img/produtos/fernet-branca.webp"
+    },
+    {
+      "id": "fernet-stock",
+      "nome": "Fernet Stock",
+      "marca": "Stock",
+      "categoria": "fernet",
+      "detalhe": "Fernet tcheco tradicional",
+      "nomeHistorico": "Fernet Stock",
+      "imagem": "assets/img/produtos/fernet-stock.webp"
+    },
+    {
+      "id": "fernet-stock-citrus",
+      "nome": "Fernet Stock Citrus",
+      "marca": "Stock",
+      "categoria": "fernet",
+      "detalhe": "Fernet tcheco com notas cítricas",
+      "nomeHistorico": "Fernet Stock Citrus"
+    },
+    {
+      "id": "bombay-raspberry",
+      "nome": "Bombay Bramble",
+      "marca": "Bombay Sapphire",
+      "categoria": "gin",
+      "detalhe": "Gin com amora e framboesa",
+      "nomeHistorico": "Gin Bombay - Rasberry",
+      "verificar": "Confirmar se o item vendido como \"Bombay Raspberry\" é o Bombay Bramble.",
+      "imagem": "assets/img/produtos/bombay-raspberry.webp"
+    },
+    {
+      "id": "absolut",
+      "nome": "Absolut Vodka",
+      "marca": "Absolut",
+      "categoria": "vodka",
+      "detalhe": "Vodka sueca original",
+      "nomeHistorico": "Vodka Absolut",
+      "imagem": "assets/img/produtos/absolut.webp"
+    },
+    {
+      "id": "absolut-raspberri",
+      "nome": "Absolut Raspberri",
+      "marca": "Absolut",
+      "categoria": "vodka",
+      "detalhe": "Vodka sabor framboesa",
+      "nomeHistorico": "Vodka Absolut Raspberry",
+      "imagem": "assets/img/produtos/absolut-raspberri.webp"
+    },
+    {
+      "id": "santa-carolina",
+      "nome": "Santa Carolina Reservado",
+      "marca": "Santa Carolina",
+      "categoria": "vinhos",
+      "detalhe": "Vinho tinto chileno",
+      "nomeHistorico": "Vinho Santa Carolina",
+      "verificar": "Confirmar a linha e a uva. A foto mostra o Reservado Cabernet Sauvignon.",
+      "imagem": "assets/img/produtos/santa-carolina.webp"
+    },
+    {
+      "id": "juan-carrau-merlot",
+      "nome": "Juan Carrau Merlot",
+      "marca": "Juan Carrau",
+      "categoria": "vinhos",
+      "detalhe": "Vinho tinto uruguaio",
+      "nomeHistorico": "Vinho Juan Carrau - Merlot",
+      "imagem": "assets/img/produtos/juan-carrau-merlot.webp"
+    },
+    {
+      "id": "conaprole-doce-de-leite",
+      "nome": "Doce de Leite Conaprole",
+      "marca": "Conaprole",
+      "categoria": "mercearia",
+      "detalhe": "Doce de leite uruguaio",
+      "volume": "970 g",
+      "nomeHistorico": "Conaprole - Doce de Leite 970g",
+      "imagem": "assets/img/produtos/conaprole-doce-de-leite.webp"
+    }
   ]
 }
