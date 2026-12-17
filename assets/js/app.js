@@ -97,13 +97,14 @@
 
   function renderChips() {
     const d = data.departamentos.find((x) => x.id === state.dep);
-    if (!d || d.categorias.length < 2) { chips.hidden = true; chips.innerHTML = ""; return; }
+    if (!d) { chips.hidden = true; chips.innerHTML = ""; return; }
     chips.hidden = false;
-    const items = [{ id: "todos", nome: "Todas" }, ...d.categorias.map((c) => ({ id: c, nome: catNome[c] }))];
-    chips.innerHTML = items.map((c) => `
+    const limpar = `<button class="chip chip-limpar" type="button" data-limpar aria-label="Mostrar todos os produtos"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9"/></svg>${esc(d.nome)}</button>`;
+    const subs = d.categorias.length < 2 ? "" : [{ id: "todos", nome: "Todas" }, ...d.categorias.map((c) => ({ id: c, nome: catNome[c] }))].map((c) => `
       <button class="chip" type="button" data-cat="${c.id}" aria-pressed="${state.cat === c.id}" style="--c:${CORES[c.id] || "#061827"}">
         ${c.id === "todos" ? "" : "<i aria-hidden=\"true\"></i>"}${esc(c.nome)} <small>${c.id === "todos" ? conta(doDep(d.id)) : conta((p) => p.categoria === c.id)}</small>
       </button>`).join("");
+    chips.innerHTML = limpar + subs;
   }
 
   function escolher(dep, cat = "todos", rolar = false) {
@@ -124,6 +125,7 @@
     escolher(n.dataset.dep); $(`.tab[data-dep="${n.dataset.dep}"]`, tabs).focus();
   });
   chips.addEventListener("click", (e) => {
+    if (e.target.closest("[data-limpar]")) { escolher("todos"); return; }
     const b = e.target.closest("[data-cat]");
     if (!b) return;
     escolher(state.dep, state.cat === b.dataset.cat ? "todos" : b.dataset.cat);
@@ -132,7 +134,8 @@
     const a = e.target.closest(".topnav [data-dep], .dep-card [data-dep]");
     if (!a) return;
     e.preventDefault();
-    escolher(a.dataset.dep, a.dataset.cat || "todos", true);
+    const mesmo = !a.dataset.cat && a.closest(".topnav") && state.dep === a.dataset.dep && state.cat === "todos";
+    escolher(mesmo ? "todos" : a.dataset.dep, a.dataset.cat || "todos", true);
     a.blur(); $(".has-menu")?.classList.remove("aberto");
   });
   const menu = $(".has-menu");
