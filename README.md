@@ -31,6 +31,10 @@ As fotos são imagens de referência dos produtos (fabricantes), coletadas no si
 
 Além do histórico de bebidas, o catálogo inclui itens leves e compactos entre os mais anunciados pelos free shops de Rivera (Barão Free Shop, Shopping China e Brasil Free Shop): perfumes, beleza, eletrônicos pequenos e chocolates. O campo `referenciaLoja` guarda o nome do item como aparece na loja.
 
+## Atualizações
+
+Ao alterar CSS ou JavaScript, troque o `?v=` nos links do `index.html` (ex.: `?v=20261217c` → `?v=20261218a`) para os visitantes receberem a versão nova sem esperar o cache.
+
 ## Regras de publicação
 
 - Sem preços públicos: disponibilidade e valores são confirmados no atendimento.
