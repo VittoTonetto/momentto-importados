@@ -25,9 +25,7 @@ data/produtos.json         produtos e categorias
 
 ## Fotos dos produtos
 
-As fotos são imagens de referência dos produtos (fabricantes), coletadas em anúncios do Mercado Livre e, no caso do Fernet Stock, no site oficial fernetstock.cz. O tratamento foi só recorte das margens, padronização do enquadramento em 600×800, leve nitidez e contraste. Rótulo, cor e embalagem não foram alterados. Os direitos sobre marcas e imagens pertencem aos respectivos fabricantes.
-
-Pendente: foto do Fernet Stock Citrus (ilustração provisória).
+As fotos são imagens de referência dos produtos (fabricantes), coletadas em anúncios do Mercado Livre, no site oficial fernetstock.cz (Fernet Stock) e na Bebida Online (Fernet Stock Citrus). O tratamento foi só recorte das margens, padronização do enquadramento em 600×800, leve nitidez e contraste. Rótulo, cor e embalagem não foram alterados. Os direitos sobre marcas e imagens pertencem aos respectivos fabricantes.
 
 ## Regras de publicação
 
