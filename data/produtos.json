@@ -462,5 +462,73 @@
       "imagem": "assets/img/produtos/punta-ballena-clasico-6.webp",
       "referenciaLoja": "PUNTA BALLENA - Alfajor Clasico Choco x6"
     }
+  ],
+  "departamentos": [
+    {
+      "id": "bebidas",
+      "nome": "Bebidas",
+      "chamada": "Whisky, licores, fernet, gin, vodka e vinhos",
+      "categorias": [
+        "whisky",
+        "licores",
+        "fernet",
+        "gin",
+        "vodka",
+        "vinhos"
+      ],
+      "imagens": [
+        "jameson-triple",
+        "licor-43"
+      ]
+    },
+    {
+      "id": "perfumes",
+      "nome": "Perfumes",
+      "chamada": "Clássicos, kits e miniaturas",
+      "categorias": [
+        "perfumes"
+      ],
+      "imagens": [
+        "dior-sauvage",
+        "212-vip-black"
+      ]
+    },
+    {
+      "id": "beleza",
+      "nome": "Beleza",
+      "chamada": "Maquiagem, protetor e skincare",
+      "categorias": [
+        "beleza"
+      ],
+      "imagens": [
+        "anthelios",
+        "maybelline-lash"
+      ]
+    },
+    {
+      "id": "eletronicos",
+      "nome": "Eletrônicos",
+      "chamada": "Fones, relógio e acessórios",
+      "categorias": [
+        "eletronicos"
+      ],
+      "imagens": [
+        "airpods-pro-3",
+        "apple-watch-se-3"
+      ]
+    },
+    {
+      "id": "doces",
+      "nome": "Doces",
+      "chamada": "Chocolates, alfajores e doce de leite",
+      "categorias": [
+        "chocolates",
+        "mercearia"
+      ],
+      "imagens": [
+        "ferrero-tablets",
+        "lindt-napolitano"
+      ]
+    }
   ]
 }
