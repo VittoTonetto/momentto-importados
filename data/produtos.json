@@ -1,6 +1,6 @@
 {
   "versao": "2026-12-17",
-  "observacao": "Catálogo inicial a partir do histórico da Momentto Importados. Sem preços públicos: disponibilidade e valores sob consulta. Fotos de referência dos fabricantes; rótulos podem variar.",
+  "observacao": "Catálogo da Momentto Importados: bebidas e itens leves de free shop. Sem preços públicos: disponibilidade e valores sob consulta. Fotos de referência; rótulos e embalagens podem variar.",
   "categorias": [
     {
       "id": "whisky",
@@ -36,6 +36,26 @@
       "id": "mercearia",
       "nome": "Mercearia",
       "descricao": "Doces e itens de despensa."
+    },
+    {
+      "id": "perfumes",
+      "nome": "Perfumes",
+      "descricao": "Fragrâncias, kits e miniaturas."
+    },
+    {
+      "id": "beleza",
+      "nome": "Beleza",
+      "descricao": "Maquiagem e cuidados com a pele."
+    },
+    {
+      "id": "eletronicos",
+      "nome": "Eletrônicos",
+      "descricao": "Acessórios compactos e vestíveis."
+    },
+    {
+      "id": "chocolates",
+      "nome": "Chocolates",
+      "descricao": "Chocolates e alfajores."
     }
   ],
   "produtos": [
@@ -222,6 +242,225 @@
       "volume": "970 g",
       "nomeHistorico": "Conaprole - Doce de Leite 970g",
       "imagem": "assets/img/produtos/conaprole-doce-de-leite.webp"
+    },
+    {
+      "id": "dior-sauvage",
+      "nome": "Dior Sauvage Eau de Parfum",
+      "marca": "Dior",
+      "categoria": "perfumes",
+      "detalhe": "Perfume masculino",
+      "imagem": "assets/img/produtos/dior-sauvage.webp",
+      "referenciaLoja": "DIOR - Sauvage Eau de Parfum"
+    },
+    {
+      "id": "1-million",
+      "nome": "Paco Rabanne 1 Million Eau de Toilette",
+      "marca": "Paco Rabanne",
+      "categoria": "perfumes",
+      "detalhe": "Perfume masculino",
+      "imagem": "assets/img/produtos/1-million.webp",
+      "referenciaLoja": "PACO RABANNE - 1 Million EDT"
+    },
+    {
+      "id": "212-vip-black",
+      "nome": "Carolina Herrera 212 VIP Black",
+      "marca": "Carolina Herrera",
+      "categoria": "perfumes",
+      "detalhe": "Perfume masculino, eau de parfum",
+      "imagem": "assets/img/produtos/212-vip-black.webp",
+      "referenciaLoja": "CAROLINA HERRERA - 212 VIP Black EDP"
+    },
+    {
+      "id": "good-girl",
+      "nome": "Carolina Herrera Good Girl · kit presente",
+      "marca": "Carolina Herrera",
+      "categoria": "perfumes",
+      "detalhe": "Eau de parfum 80 ml com estojo",
+      "volume": "80 ml",
+      "imagem": "assets/img/produtos/good-girl.webp",
+      "referenciaLoja": "CAROLINA HERRERA - Good Girl EDP 80ml + Cofre"
+    },
+    {
+      "id": "la-vie-est-belle",
+      "nome": "Lancôme La Vie Est Belle · kit presente",
+      "marca": "Lancôme",
+      "categoria": "perfumes",
+      "detalhe": "Eau de parfum 50 ml com estojo",
+      "volume": "50 ml",
+      "imagem": "assets/img/produtos/la-vie-est-belle.webp",
+      "referenciaLoja": "La Vie Est Belle EDP 50ml + Cofre"
+    },
+    {
+      "id": "miss-dior-roller",
+      "nome": "Miss Dior Roller-Pearl",
+      "marca": "Dior",
+      "categoria": "perfumes",
+      "detalhe": "Eau de parfum em roll-on, tamanho de bolsa",
+      "volume": "20 ml",
+      "imagem": "assets/img/produtos/miss-dior-roller.webp",
+      "referenciaLoja": "DIOR - Miss Dior Roller Pearl EDP 20ml"
+    },
+    {
+      "id": "jpg-miniaturas",
+      "nome": "Jean Paul Gaultier · miniaturas femininas",
+      "marca": "Jean Paul Gaultier",
+      "categoria": "perfumes",
+      "detalhe": "Kit com 4 miniaturas",
+      "imagem": "assets/img/produtos/jpg-miniaturas.webp",
+      "referenciaLoja": "JPG - Set Miniature F/Her 4pzs"
+    },
+    {
+      "id": "anthelios",
+      "nome": "La Roche-Posay Anthelios UVMune 400 FPS 50+",
+      "marca": "La Roche-Posay",
+      "categoria": "beleza",
+      "detalhe": "Protetor solar fluido antimanchas",
+      "volume": "50 ml",
+      "imagem": "assets/img/produtos/anthelios.webp",
+      "referenciaLoja": "LA ROCHE POSAY - Anthelios Uvmune Antipegament 50ml"
+    },
+    {
+      "id": "maybelline-lash",
+      "nome": "Maybelline Lash Sensational",
+      "marca": "Maybelline",
+      "categoria": "beleza",
+      "detalhe": "Máscara para cílios",
+      "imagem": "assets/img/produtos/maybelline-lash.webp",
+      "referenciaLoja": "MAYBELLINE - Mascaras de pestañas lash sensational"
+    },
+    {
+      "id": "maybelline-superstay",
+      "nome": "Maybelline SuperStay Matte Ink",
+      "marca": "Maybelline",
+      "categoria": "beleza",
+      "detalhe": "Batom líquido matte",
+      "imagem": "assets/img/produtos/maybelline-superstay.webp",
+      "referenciaLoja": "MAYBELLINE - Matte ink superstay ruler"
+    },
+    {
+      "id": "pyunkang-cleansing-oil",
+      "nome": "Pyunkang Yul Deep Cleansing Oil",
+      "marca": "Pyunkang Yul",
+      "categoria": "beleza",
+      "detalhe": "Óleo de limpeza facial coreano",
+      "volume": "290 ml",
+      "imagem": "assets/img/produtos/pyunkang-cleansing-oil.webp",
+      "referenciaLoja": "PYUNKANG YUL - Deep Cleansing Oil 290ml"
+    },
+    {
+      "id": "apple-airtag",
+      "nome": "Apple AirTag",
+      "marca": "Apple",
+      "categoria": "eletronicos",
+      "detalhe": "Localizador para chaves, malas e bolsas",
+      "imagem": "assets/img/produtos/apple-airtag.webp",
+      "referenciaLoja": "APPLE AIRTAG GPS MX532"
+    },
+    {
+      "id": "airpods-4-anc",
+      "nome": "Apple AirPods 4 com cancelamento de ruído",
+      "marca": "Apple",
+      "categoria": "eletronicos",
+      "detalhe": "Fones sem fio",
+      "imagem": "assets/img/produtos/airpods-4-anc.webp",
+      "referenciaLoja": "APPLE AIRPODS 4 ACTIVE"
+    },
+    {
+      "id": "airpods-pro-3",
+      "nome": "Apple AirPods Pro 3",
+      "marca": "Apple",
+      "categoria": "eletronicos",
+      "detalhe": "Fones sem fio com cancelamento de ruído",
+      "imagem": "assets/img/produtos/airpods-pro-3.webp",
+      "referenciaLoja": "APPLE AIRPODS 3 PRO"
+    },
+    {
+      "id": "apple-watch-se-3",
+      "nome": "Apple Watch SE (3ª geração) 40 mm",
+      "marca": "Apple",
+      "categoria": "eletronicos",
+      "detalhe": "Relógio inteligente, GPS",
+      "imagem": "assets/img/produtos/apple-watch-se-3.webp",
+      "referenciaLoja": "APPLE WATCH SE 3RD GEN 40MM"
+    },
+    {
+      "id": "ray-ban-meta",
+      "nome": "Ray-Ban Meta Wayfarer",
+      "marca": "Ray-Ban | Meta",
+      "categoria": "eletronicos",
+      "detalhe": "Óculos inteligentes com câmera e áudio",
+      "imagem": "assets/img/produtos/ray-ban-meta.webp",
+      "referenciaLoja": "RAY-BAN META GEN1"
+    },
+    {
+      "id": "ferrero-tablets",
+      "nome": "Ferrero Rocher Tablets Milk Hazelnut",
+      "marca": "Ferrero",
+      "categoria": "chocolates",
+      "detalhe": "Barras de chocolate ao leite com avelã, pack 3x90 g",
+      "volume": "3 x 90 g",
+      "imagem": "assets/img/produtos/ferrero-tablets.webp",
+      "referenciaLoja": "FERRERO ROCHER - Tablets Milk Choco Original 3x90grs"
+    },
+    {
+      "id": "lindt-napolitano",
+      "nome": "Lindt Napolitains sortidos",
+      "marca": "Lindt",
+      "categoria": "chocolates",
+      "detalhe": "Mini chocolates sortidos",
+      "volume": "250 g",
+      "imagem": "assets/img/produtos/lindt-napolitano.webp",
+      "referenciaLoja": "LINDT - Assorted Napolitano 250gr"
+    },
+    {
+      "id": "kinder-hexagon",
+      "nome": "Kinder Mix Hexagon",
+      "marca": "Kinder",
+      "categoria": "chocolates",
+      "detalhe": "Caixa sortida",
+      "volume": "179 g",
+      "imagem": "assets/img/produtos/kinder-hexagon.webp",
+      "referenciaLoja": "KINDER - Mix Hexagon 179gr"
+    },
+    {
+      "id": "kitkat-chunky-mini",
+      "nome": "Kit Kat Chunky Mini",
+      "marca": "Nestlé",
+      "categoria": "chocolates",
+      "detalhe": "Pacote de minis",
+      "volume": "250 g",
+      "imagem": "assets/img/produtos/kitkat-chunky-mini.webp",
+      "referenciaLoja": "KIT KAT - Chunky Mini 250gr"
+    },
+    {
+      "id": "goldkenn-jack",
+      "nome": "Bombons Goldkenn Jack Daniel's · lata",
+      "marca": "Goldkenn",
+      "categoria": "chocolates",
+      "detalhe": "Bombons recheados com licor de whiskey",
+      "volume": "144 g",
+      "imagem": "assets/img/produtos/goldkenn-jack.webp",
+      "referenciaLoja": "Bombones Goldkenn Rellenos Jack Daniel's Lata 144g"
+    },
+    {
+      "id": "portezuelo-alfajor-6",
+      "nome": "Alfajor Portezuelo · caixa com 6",
+      "marca": "Portezuelo",
+      "categoria": "chocolates",
+      "detalhe": "Alfajor uruguaio",
+      "volume": "6 un.",
+      "imagem": "assets/img/produtos/portezuelo-alfajor-6.webp",
+      "referenciaLoja": "PORTEZUELO - Alfajor 6 unidades"
+    },
+    {
+      "id": "punta-ballena-clasico-6",
+      "nome": "Alfajor Punta Ballena Clásico · caixa com 6",
+      "marca": "Punta Ballena",
+      "categoria": "chocolates",
+      "detalhe": "Alfajor uruguaio de chocolate",
+      "volume": "6 un.",
+      "imagem": "assets/img/produtos/punta-ballena-clasico-6.webp",
+      "referenciaLoja": "PUNTA BALLENA - Alfajor Clasico Choco x6"
     }
   ]
 }
