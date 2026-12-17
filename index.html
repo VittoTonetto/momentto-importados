@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Momentto Importados · Catálogo de bebidas e mercearia importadas</title>
+  <meta name="description" content="Catálogo da Momentto Importados: whisky, licores, fernet, gin, vodka, vinhos e mercearia importados. Consulte disponibilidade.">
+  <meta name="theme-color" content="#F7FBFF">
+  <link rel="canonical" href="https://vittotonetto.github.io/momentto-importados/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Momentto Importados · Catálogo">
+  <meta property="og:description" content="Whisky, licores, fernet, gin, vodka, vinhos e mercearia importados. Disponibilidade sob consulta.">
+  <meta property="og:url" content="https://vittotonetto.github.io/momentto-importados/">
+  <meta property="og:image" content="https://vittotonetto.github.io/momentto-importados/assets/brand/momentto-simbolo-512.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/momentto-simbolo-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/momentto-simbolo-192.png">
+  <link rel="preload" href="assets/fonts/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalogo">Pular para o catálogo</a>
+
+  <header class="topbar" id="topo">
+    <a class="brand" href="#topo" aria-label="Momentto Importados, início">
+      <img src="assets/brand/momentto-simbolo-64.png" width="40" height="40" alt="">
+      <span class="brand-text"><strong>Momentto</strong><span>Importados</span></span>
+    </a>
+    <nav class="topnav" aria-label="Seções">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#como-pedir">Como pedir</a>
+    </nav>
+    <button class="bag-btn" type="button" data-open-bag aria-haspopup="dialog">
+      <span>Minha consulta</span>
+      <span class="bag-count" data-bag-count aria-label="itens selecionados">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Catálogo 2026 · seleção importada</p>
+        <h1 id="hero-title">Rótulos importados, <em>escolhidos</em> com critério.</h1>
+        <p class="lede">Whisky, licores, fernet, gin, vodka, vinhos e mercearia. Monte sua lista e consulte a disponibilidade antes de cada compra.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogo">Explorar o catálogo</a>
+          <a class="btn btn-ghost" href="#como-pedir">Como funciona</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt data-stat-produtos>20</dt><dd>rótulos</dd></div>
+          <div><dt>7</dt><dd>categorias</dd></div>
+          <div><dt>Sob consulta</dt><dd>disponibilidade e valores</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg class="ribbon" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="rb" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#3DCAD3"/>
+              <stop offset=".45" stop-color="#7025A6"/>
+              <stop offset=".72" stop-color="#E61783"/>
+              <stop offset="1" stop-color="#EF6B34"/>
+            </linearGradient>
+          </defs>
+          <path class="ribbon-line" d="M-20 380 C 90 380, 120 120, 240 150 S 360 430, 470 300 S 560 90, 640 120" fill="none" stroke="url(#rb)" stroke-width="3" stroke-linecap="round"/>
+          <path class="ribbon-line r2" d="M-20 410 C 110 400, 140 170, 250 190 S 370 450, 480 330 S 570 140, 640 160" fill="none" stroke="url(#rb)" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+          <g class="grid-dots" fill="#061827" opacity=".14">
+            <circle cx="60" cy="80" r="1.6"/><circle cx="90" cy="80" r="1.6"/><circle cx="120" cy="80" r="1.6"/>
+            <circle cx="60" cy="110" r="1.6"/><circle cx="90" cy="110" r="1.6"/><circle cx="120" cy="110" r="1.6"/>
+            <circle cx="500" cy="420" r="1.6"/><circle cx="530" cy="420" r="1.6"/><circle cx="560" cy="420" r="1.6"/>
+            <circle cx="500" cy="450" r="1.6"/><circle cx="530" cy="450" r="1.6"/><circle cx="560" cy="450" r="1.6"/>
+          </g>
+        </svg>
+        <figure class="vitrine v1"><img src="assets/img/produtos/placeholder-whisky.svg" alt="" width="200" height="260"><figcaption>Whisky</figcaption></figure>
+        <figure class="vitrine v2"><img src="assets/img/produtos/placeholder-vinhos.svg" alt="" width="200" height="260"><figcaption>Vinhos</figcaption></figure>
+        <figure class="vitrine v3"><img src="assets/img/produtos/placeholder-gin.svg" alt="" width="200" height="260"><figcaption>Gin</figcaption></figure>
+        <p class="hero-note">Ilustrações provisórias</p>
+      </div>
+    </section>
+
+    <section class="catalogo" id="catalogo" aria-labelledby="catalogo-title">
+      <div class="section-head">
+        <p class="kicker">01 — Catálogo</p>
+        <h2 id="catalogo-title">Encontre pelo nome, pela marca ou pela categoria.</h2>
+      </div>
+
+      <div class="toolbar" role="search">
+        <label class="search">
+          <span class="visually-hidden">Buscar produtos</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="busca" placeholder="Buscar: Jameson, licor, fernet…" autocomplete="off" spellcheck="false" aria-describedby="resultado">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+        <div class="chips" role="group" aria-label="Filtrar por categoria" data-chips></div>
+      </div>
+
+      <p class="result" id="resultado" role="status" aria-live="polite"></p>
+      <ul class="grid" data-grid aria-label="Produtos"></ul>
+      <div class="empty" data-empty hidden>
+        <p><strong>Nenhum produto encontrado.</strong></p>
+        <p>Tente outro nome ou marca. Se não estiver aqui, pergunte na sua consulta.</p>
+        <button class="btn btn-ghost" type="button" data-clear>Limpar busca e filtros</button>
+      </div>
+      <noscript><p class="result">Ative o JavaScript para ver o catálogo.</p></noscript>
+    </section>
+
+    <section class="como" id="como-pedir" aria-labelledby="como-title">
+      <div class="section-head">
+        <p class="kicker">02 — Como pedir</p>
+        <h2 id="como-title">Três passos, sem complicação.</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Escolha</h3><p>Adicione à sua consulta os rótulos que interessam.</p></li>
+        <li><span class="n">02</span><h3>Envie</h3><p>Mande a lista pronta pelo WhatsApp com um toque.</p></li>
+        <li><span class="n">03</span><h3>Confirme</h3><p>Respondemos com disponibilidade, valores e prazo.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <img class="footer-logo" src="assets/brand/momentto-logo.png" width="300" height="54" alt="Momentto">
+      <p class="footer-legal"><strong>Venda proibida para menores de 18 anos.</strong> Aprecie com moderação.</p>
+      <p class="footer-note">Imagens ilustrativas e provisórias. Disponibilidade, valores e condições são confirmados no atendimento.</p>
+      <p class="footer-copy">© <span data-year>2026</span> Momentto Importados</p>
+    </div>
+  </footer>
+
+  <button class="bag-fab" type="button" data-open-bag aria-haspopup="dialog" hidden>
+    Minha consulta <span class="bag-count" data-bag-count>0</span>
+  </button>
+
+  <dialog class="bag" id="consulta" aria-labelledby="bag-title">
+    <form method="dialog" class="bag-inner">
+      <header class="bag-head">
+        <h2 id="bag-title">Minha consulta</h2>
+        <button class="icon-btn" value="close" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <p class="bag-intro">Selecione os rótulos e envie a lista para confirmarmos disponibilidade e valores.</p>
+      <ul class="bag-list" data-bag-list></ul>
+      <p class="bag-empty" data-bag-empty>Nenhum item ainda. Use “Adicionar à consulta” nos produtos.</p>
+      <div class="bag-actions">
+        <a class="btn btn-primary btn-wa" data-wa target="_blank" rel="noopener" aria-disabled="true">Pedir disponibilidade no WhatsApp</a>
+        <button class="btn btn-ghost" type="button" data-copy>Copiar mensagem</button>
+        <p class="bag-status" data-wa-status role="status"></p>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
