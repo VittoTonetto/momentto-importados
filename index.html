@@ -27,9 +27,20 @@
     <a class="brand" href="#topo" aria-label="Momentto Importados, início">
       <img class="brand-logo" src="assets/brand/momentto-importados-logo-escuro.png" width="1000" height="180" alt="Momentto Importados">
     </a>
-    <nav class="topnav" aria-label="Seções">
-      <a href="#catalogo">Catálogo</a>
-      <a href="#como-pedir">Como pedir</a>
+    <nav class="topnav" aria-label="Departamentos">
+      <ul>
+        <li class="has-menu">
+          <a href="#catalogo" data-dep="bebidas" aria-haspopup="true" aria-expanded="false">Bebidas <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></a>
+          <div class="mega" data-mega>
+            <ul data-mega-list></ul>
+          </div>
+        </li>
+        <li><a href="#catalogo" data-dep="perfumes">Perfumes</a></li>
+        <li><a href="#catalogo" data-dep="beleza">Beleza</a></li>
+        <li><a href="#catalogo" data-dep="eletronicos">Eletrônicos</a></li>
+        <li><a href="#catalogo" data-dep="doces">Doces</a></li>
+        <li class="sep"><a href="#como-pedir">Como pedir</a></li>
+      </ul>
     </nav>
     <button class="bag-btn" type="button" data-open-bag aria-haspopup="dialog">
       <span>Minha consulta</span>
@@ -49,7 +60,7 @@
         </div>
         <dl class="hero-facts">
           <div><dt data-stat-produtos>43</dt><dd>produtos</dd></div>
-          <div><dt data-stat-categorias>11</dt><dd>categorias</dd></div>
+          <div><dt data-stat-departamentos>5</dt><dd>departamentos</dd></div>
           <div><dt>Sob consulta</dt><dd>disponibilidade e valores</dd></div>
         </dl>
       </div>
@@ -92,7 +103,8 @@
           <input type="search" id="busca" placeholder="Buscar: Jameson, perfume, AirPods…" autocomplete="off" spellcheck="false" aria-describedby="resultado">
           <kbd aria-hidden="true">/</kbd>
         </label>
-        <div class="chips" role="group" aria-label="Filtrar por categoria" data-chips></div>
+        <div class="tabs" role="tablist" aria-label="Departamentos" data-tabs></div>
+        <div class="chips" role="group" aria-label="Filtrar por categoria" data-chips hidden></div>
       </div>
 
       <p class="result" id="resultado" role="status" aria-live="polite"></p>
