@@ -3,7 +3,8 @@
 
   const CORES = {
     whisky: "#EF6B34", licores: "#7025A6", fernet: "#154D86", gin: "#3DCAD3",
-    vodka: "#0B2943", vinhos: "#E61783", mercearia: "#C27A3E"
+    vodka: "#0B2943", vinhos: "#E61783", mercearia: "#C27A3E",
+    perfumes: "#A78ACB", beleza: "#E86FA8", eletronicos: "#3E5568", chocolates: "#7A4A2A"
   };
   const cfg = window.MOMENTTO_CONFIG || { whatsapp: "", mensagemInicial: "" };
   const $ = (s, el = document) => el.querySelector(s);
@@ -37,6 +38,7 @@
         p._busca = norm([p.nome, p.marca, catNome[p.categoria], p.categoria, p.detalhe].join(" "));
       });
       $$("[data-stat-produtos]").forEach((el) => (el.textContent = data.produtos.length));
+      $$("[data-stat-categorias]").forEach((el) => (el.textContent = data.categorias.length));
       loadBag();
       for (const id of [...state.bag.keys()]) if (!data.produtos.some((p) => p.id === id)) state.bag.delete(id);
       readHash();
