@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" role="img" aria-label="Ilustração provisória — vinhos">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E61783" stop-opacity=".95"/><stop offset="1" stop-color="#E61783" stop-opacity=".55"/></linearGradient>
+<linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="100" cy="240" rx="56" ry="6" fill="#061827" opacity=".08"/>
+<path d="M92 30h16v54c0 14 22 20 22 46v92c0 6-5 10-10 10H80c-5 0-10-4-10-10v-92c0-26 22-32 22-46z" fill="url(#g)"/>
+<path d="M92 30h16v54c0 14 22 20 22 46v92c0 6-5 10-10 10H80c-5 0-10-4-10-10v-92c0-26 22-32 22-46z" fill="none" stroke="#061827" stroke-opacity=".12" stroke-width="1"/>
+<rect x="78" y="140" width="10" height="70" rx="5" fill="url(#s)"/>
+<rect x="70" y="150" width="60" height="40" rx="3" fill="#F7FBFF" opacity=".88"/>
+<rect x="80" y="162" width="40" height="3" rx="1.5" fill="#061827" opacity=".35"/>
+<rect x="86" y="170" width="28" height="2" rx="1" fill="#061827" opacity=".2"/>
+</svg>
