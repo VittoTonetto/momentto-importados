@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vittotonetto.github.io/momentto-importados/sitemap.xml
