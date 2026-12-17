@@ -105,7 +105,7 @@
     return `
       <li class="card" style="--c:${CORES[p.categoria]};--i:${i}">
         <div class="card-media">
-          <img src="${esc(img)}" alt="${p.imagem ? esc(p.nome) : "Ilustração provisória de " + esc(catNome[p.categoria]).toLowerCase()}" width="200" height="260" loading="lazy" decoding="async">
+          <img${p.imagem ? ' class="foto"' : ""} src="${esc(img)}" alt="${p.imagem ? esc(p.nome) : "Ilustração provisória de " + esc(catNome[p.categoria]).toLowerCase()}" width="${p.imagem ? 600 : 200}" height="${p.imagem ? 800 : 260}" loading="lazy" decoding="async">
           ${p.imagem ? "" : '<span class="tag-provisoria">Imagem provisória</span>'}
         </div>
         <div class="card-body">
@@ -169,7 +169,7 @@
     list.innerHTML = [...state.bag].map(([id, q]) => {
       const p = data.produtos.find((x) => x.id === id);
       return `<li class="bag-item">
-        <img src="${esc(p.imagem || `assets/img/produtos/placeholder-${p.categoria}.svg`)}" alt="" width="42" height="42">
+        <img${p.imagem ? ' class="foto"' : ""} src="${esc(p.imagem || `assets/img/produtos/placeholder-${p.categoria}.svg`)}" alt="" width="42" height="42">
         <div><strong>${esc(p.nome)}</strong><small>${esc(catNome[p.categoria])}${p.volume ? " · " + esc(p.volume) : ""}</small></div>
         <div class="qty" role="group" aria-label="Quantidade de ${esc(p.nome)}">
           <button type="button" data-dec="${id}" aria-label="Diminuir">−</button>
