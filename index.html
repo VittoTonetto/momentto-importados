@@ -16,9 +16,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/momentto-simbolo-32.png">
   <link rel="apple-touch-icon" href="assets/brand/momentto-simbolo-192.png">
   <link rel="preload" href="assets/fonts/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261217c">
-  <script src="assets/js/config.js?v=20261217c" defer></script>
-  <script src="assets/js/app.js?v=20261217c" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261219a">
+  <script src="assets/js/config.js?v=20261219a" defer></script>
+  <script src="assets/js/app.js?v=20261219a" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalogo">Pular para o catálogo</a>
@@ -39,7 +39,8 @@
         <li><a href="#catalogo" data-dep="beleza">Beleza</a></li>
         <li><a href="#catalogo" data-dep="eletronicos">Eletrônicos</a></li>
         <li><a href="#catalogo" data-dep="doces">Doces</a></li>
-        <li class="sep"><a href="#como-pedir">Como pedir</a></li>
+        <li class="sep"><a href="#garimpo">Garimpo</a></li>
+        <li><a href="#como-pedir">Como pedir</a></li>
       </ul>
     </nav>
     <button class="bag-btn" type="button" data-open-bag aria-haspopup="dialog">
@@ -110,20 +111,60 @@
       <p class="result" id="resultado" role="status" aria-live="polite"></p>
       <ul class="grid" data-grid aria-label="Produtos"></ul>
       <div class="empty" data-empty hidden>
-        <p><strong>Nenhum produto encontrado.</strong></p>
-        <p>Tente outro nome ou marca. Se não estiver aqui, pergunte na sua consulta.</p>
-        <button class="btn btn-ghost" type="button" data-clear>Limpar busca e filtros</button>
+        <p><strong data-empty-q>Nenhum produto encontrado.</strong></p>
+        <p>Se não está no catálogo, a gente procura nas lojas de Rivera pra você.</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" type="button" data-pedir-garimpo>Pedir no Garimpo</button>
+          <button class="btn btn-ghost" type="button" data-clear>Limpar busca e filtros</button>
+        </div>
       </div>
       <noscript><p class="result">Ative o JavaScript para ver o catálogo.</p></noscript>
     </section>
 
+    <section class="garimpo" id="garimpo" aria-labelledby="garimpo-title">
+      <div class="garimpo-inner">
+        <div class="garimpo-copy">
+          <p class="kicker">02 — Garimpo Momentto</p>
+          <h2 id="garimpo-title">Não achou? <em>A gente busca.</em></h2>
+          <p class="lede">Procuramos nos free shops de Rivera aquele item que ainda não está no catálogo: um rótulo específico, um perfume, um presente.</p>
+          <ul class="garimpo-pontos">
+            <li>Sem compromisso: você só confirma depois de saber valor e prazo.</li>
+            <li>Tem uma foto ou link do produto? Mande junto no WhatsApp.</li>
+          </ul>
+        </div>
+        <form class="garimpo-form" data-garimpo novalidate>
+          <label class="campo campo-full">
+            <span>O que você procura? <b aria-hidden="true">*</b></span>
+            <input id="g-produto" name="produto" type="text" required maxlength="120" placeholder="Ex.: Chandon Brut, Carolina Herrera Good Girl…" autocomplete="off">
+          </label>
+          <label class="campo">
+            <span>Marca, versão ou tamanho</span>
+            <input name="detalhe" type="text" maxlength="120" placeholder="Ex.: 750ml, 100ml, cor azul" autocomplete="off">
+          </label>
+          <label class="campo campo-qtd">
+            <span>Quantidade</span>
+            <input name="qtd" type="number" min="1" max="99" value="1" inputmode="numeric">
+          </label>
+          <label class="campo campo-full">
+            <span>Link de referência <small>(opcional)</small></span>
+            <input name="ref" type="url" maxlength="300" placeholder="Cole um link de onde você viu o produto" autocomplete="off">
+          </label>
+          <div class="garimpo-acoes">
+            <button class="btn btn-primary" type="submit">Adicionar à minha consulta</button>
+            <p class="garimpo-aviso">Encomendas dependem da disponibilidade nas lojas. Confirmamos valor e prazo pelo WhatsApp.</p>
+          </div>
+          <p class="garimpo-status" data-garimpo-status role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <section class="como" id="como-pedir" aria-labelledby="como-title">
       <div class="section-head">
-        <p class="kicker">02 — Como pedir</p>
+        <p class="kicker">03 — Como pedir</p>
         <h2 id="como-title">Três passos, sem complicação.</h2>
       </div>
       <ol class="steps">
-        <li><span class="n">01</span><h3>Escolha</h3><p>Adicione à sua consulta os rótulos que interessam.</p></li>
+        <li><span class="n">01</span><h3>Escolha</h3><p>Adicione à sua consulta os rótulos que interessam, ou peça no Garimpo o que não estiver aqui.</p></li>
         <li><span class="n">02</span><h3>Envie</h3><p>Mande a lista pronta pelo WhatsApp com um toque.</p></li>
         <li><span class="n">03</span><h3>Confirme</h3><p>Respondemos com disponibilidade, valores e prazo.</p></li>
       </ol>
@@ -153,7 +194,7 @@
       </header>
       <p class="bag-intro">Selecione os rótulos e envie a lista para confirmarmos disponibilidade e valores.</p>
       <ul class="bag-list" data-bag-list></ul>
-      <p class="bag-empty" data-bag-empty>Nenhum item ainda. Use “Adicionar à consulta” nos produtos.</p>
+      <p class="bag-empty" data-bag-empty>Nenhum item ainda. Use “Adicionar” nos produtos ou peça no Garimpo o que não estiver no catálogo.</p>
       <div class="bag-actions">
         <a class="btn btn-primary btn-wa" data-wa target="_blank" rel="noopener" aria-disabled="true">Pedir disponibilidade no WhatsApp</a>
         <button class="btn btn-ghost" type="button" data-copy>Copiar mensagem</button>
