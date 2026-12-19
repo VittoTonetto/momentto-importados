@@ -29,8 +29,8 @@
     },
     {
       "id": "vinhos",
-      "nome": "Vinhos",
-      "descricao": "Tintos sul-americanos."
+      "nome": "Vinhos e espumantes",
+      "descricao": "Tintos sul-americanos e espumantes espanhóis."
     },
     {
       "id": "mercearia",
@@ -461,6 +461,51 @@
       "volume": "6 un.",
       "imagem": "assets/img/produtos/punta-ballena-clasico-6.webp",
       "referenciaLoja": "PUNTA BALLENA - Alfajor Clasico Choco x6"
+    },
+    {
+      "id": "freixenet-cordon-negro",
+      "nome": "Freixenet Cordon Negro",
+      "marca": "Freixenet",
+      "categoria": "vinhos",
+      "detalhe": "Espumante espanhol (cava) seco",
+      "volume": "750ml",
+      "imagem": "assets/img/produtos/freixenet-cordon-negro.webp",
+      "promo": "freixenet-caixa6",
+      "referenciaLoja": "Brasil Free Shop Rivera · Natal de Ofertas (dez/2026)"
+    },
+    {
+      "id": "freixenet-rose",
+      "nome": "Freixenet Rosé",
+      "marca": "Freixenet",
+      "categoria": "vinhos",
+      "detalhe": "Espumante espanhol rosé",
+      "volume": "750ml",
+      "imagem": "assets/img/produtos/freixenet-rose.webp",
+      "promo": "freixenet-caixa6",
+      "referenciaLoja": "Brasil Free Shop Rivera · Natal de Ofertas (dez/2026)",
+      "verificar": "Foto mostra o Ice Rosé; conferir qual rosé entra na oferta do fornecedor."
+    },
+    {
+      "id": "freixenet-carta-nevada",
+      "nome": "Freixenet Carta Nevada",
+      "marca": "Freixenet",
+      "categoria": "vinhos",
+      "detalhe": "Cava espanhol · Brut ou Demi-Sec",
+      "volume": "750ml",
+      "imagem": "assets/img/produtos/freixenet-carta-nevada.webp",
+      "promo": "freixenet-caixa6",
+      "referenciaLoja": "Brasil Free Shop Rivera · Natal de Ofertas (dez/2026)"
+    },
+    {
+      "id": "freixenet-mia",
+      "nome": "Freixenet Mía",
+      "marca": "Freixenet",
+      "categoria": "vinhos",
+      "detalhe": "Espumante espanhol · versões Pink e Orange",
+      "volume": "750ml",
+      "imagem": "assets/img/produtos/freixenet-mia.webp",
+      "promo": "freixenet-caixa6",
+      "referenciaLoja": "Brasil Free Shop Rivera · Natal de Ofertas (dez/2026)"
     }
   ],
   "departamentos": [
@@ -528,6 +573,23 @@
       "imagens": [
         "ferrero-tablets",
         "lindt-napolitano"
+      ]
+    }
+  ],
+  "promocoes": [
+    {
+      "id": "freixenet-caixa6",
+      "ativa": true,
+      "ate": "2026-12-21",
+      "selo": "Oferta de Natal",
+      "titulo": "Freixenet 750ml",
+      "texto": "Comprando 6 garrafas, preço especial.",
+      "nota": "Caixa com 6 garrafas do mesmo rótulo. Por tempo limitado, enquanto durar o estoque.",
+      "produtos": [
+        "freixenet-cordon-negro",
+        "freixenet-rose",
+        "freixenet-carta-nevada",
+        "freixenet-mia"
       ]
     }
   ]
