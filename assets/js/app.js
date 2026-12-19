@@ -12,9 +12,10 @@
   const norm = (s) => (s || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ");
   const esc = (s) => (s || "").toString().replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const state = { dep: "todos", cat: "todos", q: "", bag: new Map() };
+  const state = { dep: "todos", cat: "todos", q: "", bag: new Map(), enc: [] };
   let data = { categorias: [], produtos: [] };
   let catNome = {};
+  let promo = null;
   let depDe = {};
   const tabs = $("[data-tabs]");
 
@@ -27,8 +28,18 @@
 
   // ---------- Persistência leve (por visitante) ----------
   const KEY = "momentto-importados:consulta";
-  const loadBag = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); v.forEach(([id, q]) => state.bag.set(id, q)); } catch (_) {} };
-  const saveBag = () => { try { localStorage.setItem(KEY, JSON.stringify([...state.bag])); } catch (_) {} };
+  const KEY_ENC = "momentto-importados:garimpo";
+  const loadBag = () => {
+    try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); v.forEach(([id, q]) => state.bag.set(id, q)); } catch (_) {}
+    try { const e = JSON.parse(localStorage.getItem(KEY_ENC) || "[]"); if (Array.isArray(e)) state.enc = e.filter((x) => x && x.id && x.produto); } catch (_) {}
+  };
+  const saveBag = () => {
+    try { localStorage.setItem(KEY, JSON.stringify([...state.bag])); localStorage.setItem(KEY_ENC, JSON.stringify(state.enc)); } catch (_) {}
+  };
+
+  // ---------- Promoção (some sozinha depois da data "ate") ----------
+  const promoValida = (pr) => pr && pr.ativa && new Date() <= new Date(pr.ate + "T23:59:59-03:00");
+  const prod = (id) => data.produtos.find((x) => x.id === id);
 
   // ---------- Dados ----------
   fetch("data/produtos.json", { cache: "no-cache" })
@@ -44,8 +55,14 @@
       $$("[data-stat-departamentos]").forEach((el) => (el.textContent = data.departamentos.length));
       data.departamentos.forEach((d) => d.categorias.forEach((c) => (depDe[c] = d.id)));
       data.produtos.forEach((p) => (p._busca += " " + norm(depNome(depDe[p.categoria]))));
+      promo = (data.promocoes || []).find(promoValida) || null;
+      if (promo) promo.produtos.forEach((id) => { const p = prod(id); if (p) p._busca += " promocao oferta caixa espumante natal"; });
       loadBag();
-      for (const id of [...state.bag.keys()]) if (!data.produtos.some((p) => p.id === id)) state.bag.delete(id);
+      for (const id of [...state.bag.keys()]) {
+        const caixa = id.startsWith("caixa:");
+        const pid = caixa ? id.slice(6) : id;
+        if (!prod(pid) || (caixa && !(promo && promo.produtos.includes(pid)))) state.bag.delete(id);
+      }
       readHash();
       renderDepartamentos();
       renderMega();
@@ -192,6 +209,7 @@
         <div class="card-media">
           <img${p.imagem ? ' class="foto"' : ""} src="${esc(img)}" alt="${p.imagem ? esc(p.nome) : "Ilustração provisória de " + esc(catNome[p.categoria]).toLowerCase()}" width="${p.imagem ? 600 : 200}" height="${p.imagem ? 800 : 260}" loading="lazy" decoding="async">
           ${p.imagem ? "" : '<span class="tag-provisoria">Imagem provisória</span>'}
+          ${promo && promo.produtos.includes(p.id) ? '<span class="tag-promo">Leve 6 · preço especial</span>' : ""}
         </div>
         <div class="card-body">
           <span class="card-cat"><i aria-hidden="true"></i>${esc(catNome[p.categoria])}</span>
@@ -211,16 +229,53 @@
       </li>`;
   }
 
+  function mostraPromo(lista) {
+    if (!promo) return false;
+    if (state.q.trim()) return lista.some((p) => promo.produtos.includes(p.id));
+    return (state.dep === "todos" || state.dep === "bebidas") && (state.cat === "todos" || state.cat === "vinhos");
+  }
+
+  function promoCard() {
+    const ps = promo.produtos.map(prod).filter(Boolean);
+    return `
+      <li class="promo" aria-labelledby="promo-title">
+        <div class="promo-copy">
+          <span class="promo-selo">${esc(promo.selo)}</span>
+          <h3 id="promo-title">${esc(promo.titulo)}</h3>
+          <p class="promo-texto">${esc(promo.texto)}</p>
+          <p class="promo-nota">${esc(promo.nota)}</p>
+          <p class="promo-label" id="promo-escolha">Escolha o rótulo da sua caixa:</p>
+          <div class="promo-rotulos" role="group" aria-labelledby="promo-escolha">
+            ${ps.map((p) => { const on = state.bag.has("caixa:" + p.id); return `<button type="button" class="promo-op" data-caixa="${p.id}" aria-pressed="${on}">${esc(p.nome.replace(/^Freixenet\s+/, ""))}<span>${on ? "Na consulta" : "+ caixa"}</span></button>`; }).join("")}
+          </div>
+        </div>
+        <div class="promo-art" aria-hidden="true">
+          ${ps.map((p, i) => `<img src="${esc(p.imagem)}" alt="" width="600" height="800" loading="lazy" style="--k:${i}">`).join("")}
+          <span class="promo-seis">6<small>un.</small></span>
+        </div>
+      </li>`;
+  }
+
   function render() {
     const lista = filtrados();
-    grid.innerHTML = lista.map(card).join("");
+    grid.innerHTML = (mostraPromo(lista) ? promoCard() : "") + lista.map(card).join("");
     empty.hidden = lista.length > 0;
+    const q0 = state.q.trim();
+    $("[data-empty-q]").textContent = q0 ? `Não encontramos “${q0}” no catálogo.` : "Nenhum produto encontrado.";
     const cat = state.cat !== "todos" ? ` em ${catNome[state.cat]}` : state.dep !== "todos" ? ` em ${depNome(state.dep)}` : "";
     const q = state.q.trim() ? ` para “${state.q.trim()}”` : "";
     result.textContent = `${lista.length} ${lista.length === 1 ? "produto" : "produtos"}${cat}${q}`;
   }
 
   grid.addEventListener("click", (e) => {
+    const cx = e.target.closest("[data-caixa]");
+    if (cx) {
+      const k = "caixa:" + cx.dataset.caixa;
+      if (state.bag.has(k)) state.bag.delete(k); else state.bag.set(k, 1);
+      const on = state.bag.has(k);
+      cx.setAttribute("aria-pressed", on); $("span", cx).textContent = on ? "Na consulta" : "+ caixa";
+      saveBag(); renderBag(true); return;
+    }
     const b = e.target.closest("[data-add]");
     if (!b) return;
     const id = b.dataset.add;
@@ -234,17 +289,31 @@
   });
 
   // ---------- Consulta / WhatsApp ----------
+  function info(id) {
+    const caixa = id.startsWith("caixa:");
+    const p = prod(caixa ? id.slice(6) : id);
+    return {
+      p, caixa,
+      nome: caixa ? `Caixa com 6 · ${p.nome}` : p.nome,
+      sub: caixa ? `${promo ? promo.selo : "Oferta"} · ${p.volume || ""}` : `${catNome[p.categoria]}${p.volume ? " · " + p.volume : ""}`,
+      linha: (q) => caixa ? `• ${q}x caixa com 6 – ${p.nome}${p.volume ? " " + p.volume : ""} (oferta: comprando 6, preço especial)` : `• ${q}x ${p.nome}${p.volume ? " (" + p.volume + ")" : ""}`
+    };
+  }
+  const totalItens = () => [...state.bag.values()].reduce((a, b) => a + b, 0) + state.enc.reduce((a, e) => a + e.qtd, 0);
+
   function mensagem() {
-    const linhas = [...state.bag].map(([id, q]) => {
-      const p = data.produtos.find((x) => x.id === id);
-      return `• ${q}x ${p.nome}${p.volume ? " (" + p.volume + ")" : ""}`;
-    });
-    return `${cfg.mensagemInicial}\n\n${linhas.join("\n")}\n\nObrigado!`;
+    const linhas = [...state.bag].map(([id, q]) => info(id).linha(q));
+    let txt = cfg.mensagemInicial + "\n\n" + (linhas.length ? linhas.join("\n") : "");
+    if (state.enc.length) {
+      txt += (linhas.length ? "\n\n" : "") + "Encomenda (Garimpo Momentto) – itens fora do catálogo:\n" + state.enc.map((e) =>
+        `• ${e.qtd}x ${e.produto}${e.detalhe ? " – " + e.detalhe : ""}${e.ref ? " (ref.: " + e.ref + ")" : ""}`).join("\n");
+    }
+    return txt.trimEnd() + "\n\nObrigado!";
   }
   const numeroValido = () => /^\d{12,13}$/.test(cfg.whatsapp || "");
 
   function renderBag(bump) {
-    const total = [...state.bag.values()].reduce((a, b) => a + b, 0);
+    const total = totalItens();
     $$("[data-bag-count]").forEach((el) => {
       el.textContent = total;
       if (bump) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
@@ -252,17 +321,25 @@
     $(".bag-fab").hidden = total === 0;
     const list = $("[data-bag-list]");
     list.innerHTML = [...state.bag].map(([id, q]) => {
-      const p = data.produtos.find((x) => x.id === id);
-      return `<li class="bag-item">
+      const it = info(id), p = it.p;
+      return `<li class="bag-item${it.caixa ? " is-caixa" : ""}">
         <img${p.imagem ? ' class="foto"' : ""} src="${esc(p.imagem || `assets/img/produtos/placeholder-${p.categoria}.svg`)}" alt="" width="42" height="42">
-        <div><strong>${esc(p.nome)}</strong><small>${esc(catNome[p.categoria])}${p.volume ? " · " + esc(p.volume) : ""}</small></div>
-        <div class="qty" role="group" aria-label="Quantidade de ${esc(p.nome)}">
+        <div><strong>${esc(it.nome)}</strong><small>${esc(it.sub)}</small></div>
+        <div class="qty" role="group" aria-label="Quantidade de ${esc(it.nome)}">
           <button type="button" data-dec="${id}" aria-label="Diminuir">−</button>
           <output aria-live="polite">${q}</output>
           <button type="button" data-inc="${id}" aria-label="Aumentar">+</button>
         </div>
       </li>`;
-    }).join("");
+    }).join("") + state.enc.map((e) => `<li class="bag-item is-enc">
+        <span class="enc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span>
+        <div><strong>${esc(e.produto)}</strong><small>Encomenda · Garimpo${e.detalhe ? " · " + esc(e.detalhe) : ""}</small></div>
+        <div class="qty" role="group" aria-label="Quantidade de ${esc(e.produto)}">
+          <button type="button" data-dec="enc:${e.id}" aria-label="Diminuir">−</button>
+          <output aria-live="polite">${e.qtd}</output>
+          <button type="button" data-inc="enc:${e.id}" aria-label="Aumentar">+</button>
+        </div>
+      </li>`).join("");
     $("[data-bag-empty]").hidden = total > 0;
 
     const wa = $("[data-wa]");
@@ -285,6 +362,11 @@
     const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
     const id = (inc || dec)?.dataset.inc || (inc || dec)?.dataset.dec;
     if (!id) return;
+    if (id.startsWith("enc:")) {
+      const e = state.enc.find((x) => x.id === id.slice(4));
+      if (e) { e.qtd += inc ? 1 : -1; if (e.qtd <= 0) state.enc = state.enc.filter((x) => x !== e); else e.qtd = Math.min(e.qtd, 99); }
+      saveBag(); renderBag(); return;
+    }
     const q = (state.bag.get(id) || 0) + (inc ? 1 : -1);
     if (q <= 0) state.bag.delete(id); else state.bag.set(id, Math.min(q, 99));
     saveBag(); renderBag(); render();
@@ -300,6 +382,36 @@
     if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
   }));
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+
+  // ---------- Garimpo Momentto (pedidos fora do catálogo) ----------
+  const gForm = $("[data-garimpo]");
+  const gStatus = $("[data-garimpo-status]");
+  $("[data-pedir-garimpo]").addEventListener("click", () => {
+    const campo = $("#g-produto");
+    if (state.q.trim()) campo.value = state.q.trim();
+    $("#garimpo").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    setTimeout(() => campo.focus({ preventScroll: true }), 450);
+  });
+  gForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(gForm);
+    const produto = (f.get("produto") || "").toString().trim().slice(0, 120);
+    if (!produto) { gStatus.textContent = "Conte qual produto você procura."; $("#g-produto").focus(); return; }
+    const qtd = Math.min(Math.max(parseInt(f.get("qtd"), 10) || 1, 1), 99);
+    state.enc.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      produto, qtd,
+      detalhe: (f.get("detalhe") || "").toString().trim().slice(0, 120),
+      ref: (f.get("ref") || "").toString().trim().slice(0, 300)
+    });
+    saveBag(); renderBag(true);
+    gForm.reset();
+    gStatus.innerHTML = `“${esc(produto)}” entrou na sua consulta. <button type="button" class="link-btn" data-open-bag>Ver e enviar</button>`;
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".garimpo [data-open-bag]")) return;
+    if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+  });
 
   // ---------- Detalhes ----------
   const topbar = $(".topbar");
